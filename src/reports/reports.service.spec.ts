@@ -1,6 +1,4 @@
 import { ReportsService } from './reports.service';
-import { FormTeacherCommentDto } from './dtos/form-teacher-comment.dto';
-import { HeadCommentDto } from './dtos/head-comment.dto';
 import { TeachersEntity } from 'src/profiles/entities/teachers.entity';
 
 describe('ReportsService', () => {
@@ -54,7 +52,7 @@ describe('ReportsService', () => {
       {
         comment: 'Well Done',
         report: { id: 32 },
-      } as FormTeacherCommentDto,
+      },
       {} as TeachersEntity,
     );
 
@@ -79,7 +77,7 @@ describe('ReportsService', () => {
       {
         comment: 'Well Done',
         report: { id: 32 },
-      } as HeadCommentDto,
+      },
       {} as TeachersEntity,
     );
 

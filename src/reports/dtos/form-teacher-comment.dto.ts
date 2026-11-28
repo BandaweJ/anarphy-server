@@ -1,7 +1,7 @@
 /* eslint-disable prettier/prettier */
 import { IsString, IsNotEmpty, ValidateNested, IsObject } from 'class-validator';
 import { Type } from 'class-transformer';
-import { ReportsModel } from '../models/reports.model';
+import { ReportReferenceDto } from './report-reference.dto';
 
 export class FormTeacherCommentDto {
   @IsString()
@@ -9,9 +9,9 @@ export class FormTeacherCommentDto {
   comment: string;
 
   @ValidateNested()
-  @Type(() => Object)
+  @Type(() => ReportReferenceDto)
   @IsNotEmpty()
   @IsObject()
-  report: ReportsModel;
+  report: ReportReferenceDto;
 }
 
