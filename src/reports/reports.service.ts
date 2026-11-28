@@ -894,6 +894,8 @@ export class ReportsService {
       throw new NotFoundException('Report not found in database');
     }
 
+    this.normalizeReportStructure(existingReport);
+
     // Update the head comment in the report data
     if (!existingReport.report) {
       throw new BadRequestException('Report model data is missing in database record');
@@ -924,6 +926,8 @@ export class ReportsService {
     if (!existingReport) {
       throw new NotFoundException('Report not found in database');
     }
+
+    this.normalizeReportStructure(existingReport);
 
     // Update the form teacher comment in the report data
     if (!existingReport.report) {
@@ -1151,6 +1155,9 @@ export class ReportsService {
           path.resolve(projectRoot, 'public', 'report-letterhead.png'),
           path.resolve(projectRoot, 'public', 'report-letterhead.jpg'),
           path.resolve(projectRoot, 'public', 'report-letterhead.jpeg'),
+          path.resolve(projectRoot, 'src', 'public', 'report-letterhead.png'),
+          path.resolve(projectRoot, 'src', 'public', 'report-letterhead.jpg'),
+          path.resolve(projectRoot, 'src', 'public', 'report-letterhead.jpeg'),
           // Dist fallback (in case assets were copied into dist)
           path.resolve(__dirname, '../../public/report-letterhead.png'),
           path.resolve(__dirname, '../../public/report-letterhead.jpg'),
@@ -1691,16 +1698,17 @@ export class ReportsService {
   }
 
   private normalizeReportStructure(reportEntity: any): any {
-    if (
-      reportEntity &&
-      reportEntity.report &&
-      reportEntity.report.report //&&
-      // reportEntity.report.report.report // Check for the deeper nesting
-    ) {
-      // If deeply nested, assign the content of the innermost 'report'
-      reportEntity.report = reportEntity.report.report; //.report;
+    const outerReport = reportEntity?.report;
+    if (outerReport?.report) {
+      const innerReport = outerReport.report;
+      if (outerReport.headComment) {
+        innerReport.headComment = outerReport.headComment;
+      }
+      if (outerReport.classTrComment) {
+        innerReport.classTrComment = outerReport.classTrComment;
+      }
+      reportEntity.report = innerReport;
     }
-    // If it's already in the single nested structure, 'reportEntity.report' remains as is.
     return reportEntity;
   }
 
