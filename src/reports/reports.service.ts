@@ -887,7 +887,6 @@ export class ReportsService {
       where: {
         id: comment.report.id,
       },
-      relations: ['student'],
     });
 
     if (!existingReport) {
@@ -920,7 +919,6 @@ export class ReportsService {
       where: {
         id: comment.report.id,
       },
-      relations: ['student'],
     });
 
     if (!existingReport) {
